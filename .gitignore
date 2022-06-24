@@ -1,0 +1,14 @@
+# System artifacts
+.DS_Store
+*.swp
+
+# Python build leftovers
+__pycache__/
+*.pyc
+
+# Distribution targets
+build/
+dist/
+logs/
+
+AGENTS.md
