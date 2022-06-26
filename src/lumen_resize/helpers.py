@@ -10,6 +10,14 @@ def scan_images(folder):
     return candidates
 
 
+def gather_metadata(path):
+    try:
+        stat = os.stat(path)
+    except FileNotFoundError:
+        return {}
+    return {"size_bytes": stat.st_size, "modified": stat.st_mtime}
+
+
 def choose_target_size(source_path, width, height):
     # Placeholder logic for now, just records the requested size tuple.
     return (width, height)

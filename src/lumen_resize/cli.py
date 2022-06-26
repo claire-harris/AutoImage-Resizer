@@ -3,6 +3,7 @@ import os
 import sys
 
 from . import helpers
+from .models import ResizeJob
 
 
 def build_parser():
@@ -23,20 +24,21 @@ def collect_job(path, args):
         print(f"{len(media)} candidate files found in {path}")
     jobs = []
     for entry in media:
-        target_size = helpers.choose_target_size(entry, args.width, args.height)
-        jobs.append(
-            {
-                "source": entry,
-                "target": helpers.build_output_path(entry, args.suffix),
-                "size": target_size,
-            }
+        width, height = helpers.choose_target_size(entry, args.width, args.height)
+        job = ResizeJob(
+            source=entry,
+            target=helpers.build_output_path(entry, args.suffix),
+            width=width,
+            height=height,
+            metadata=helpers.gather_metadata(entry),
         )
+        jobs.append(job)
     return jobs
 
 
 def describe_jobs(jobs, dry_run=False):
     for job in jobs:
-        line = f"{os.path.basename(job['source'])} -> {os.path.basename(job['target'])} @ {job['size']}"
+        line = job.describe()
         if dry_run:
             print(f"[dry run] {line}")
         else:
@@ -49,4 +51,3 @@ def main(argv=None):
     args = parser.parse_args(argv)
     jobs = collect_job(args.path, args)
     describe_jobs(jobs, dry_run=args.dry_run)
-
