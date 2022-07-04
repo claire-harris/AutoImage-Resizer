@@ -14,6 +14,7 @@ def build_parser():
     parser.add_argument("-H", "--height", type=int, default=1080, help="Target height fallback when width-only is insufficient.")
     parser.add_argument("-n", "--dry-run", action="store_true", help="Describe the planned edits without writing files.")
     parser.add_argument("-s", "--suffix", default="_resized", help="Suffix to add to files to avoid collisions.")
+    parser.add_argument("-c", "--config", help="TOML file that sets default sizing options.")
     parser.add_argument("-v", "--verbose", action="store_true", help="Print additional details during scanning.")
     return parser
 
@@ -49,5 +50,8 @@ def main(argv=None):
     argv = argv or sys.argv[1:]
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.config:
+        config = helpers.load_config(args.config)
+        helpers.apply_config(args, config)
     jobs = collect_job(args.path, args)
     describe_jobs(jobs, dry_run=args.dry_run)

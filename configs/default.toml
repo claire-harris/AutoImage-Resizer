@@ -1,0 +1,10 @@
+[defaults]
+width = 1400
+height = 900
+suffix = "_lumen"
+watermark = "LumenResize Sample"
+
+[presets.mobile]
+width = 960
+height = 720
+suffix = "_mobile"

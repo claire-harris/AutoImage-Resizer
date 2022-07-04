@@ -23,6 +23,32 @@ def choose_target_size(source_path, width, height):
     return (width, height)
 
 
+def apply_config(args, config):
+    defaults = config.get("defaults", {})
+    for key in ("width", "height", "suffix", "watermark"):
+        if key in defaults:
+            setattr(args, key, defaults[key])
+
+
+def load_config(path):
+    parser = _resolve_toml_loader()
+    if parser is None:
+        raise RuntimeError("TOML parser not available in this environment.")
+    with open(path, "rb") as handle:
+        return parser.load(handle)
+
+
+def _resolve_toml_loader():
+    try:
+        import tomllib as toml_module
+    except ModuleNotFoundError:
+        try:
+            import tomli as toml_module
+        except ModuleNotFoundError:
+            return None
+    return toml_module
+
+
 def build_output_path(source_path, suffix):
     base, ext = os.path.splitext(source_path)
     return f"{base}{suffix}{ext}"
