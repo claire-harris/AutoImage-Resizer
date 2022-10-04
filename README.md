@@ -6,6 +6,11 @@ LumenResize is a solo tooling playbook that tidies up batches of visual assets b
 2. Enable batch operations without locking into an entire photo pipeline.
 3. Track work in small commits that mirror a hobbyist working in spare time.
 
+## Quick start
+- drop originals into `examples/raw`, then run `python -m lumen_resize examples/raw --dry-run`.
+- supply `--config configs/default.toml` to load the stored defaults; the same file underpins the `scripts/verify-setup.sh` helper.
+- use `docs/workflow.md` for step-by-step guidance and `docs/roadmap.md` to see what features are queued next.
+
 ## Next Milestones
 * wireup CLI entrypoint with argument parsing and dry-run output
 * introduce helpers for computing scaled dimensions and watermark positioning
